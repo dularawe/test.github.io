@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temu-Style Secure Payment</title>
+    <!-- Temu-like CSS (simplified) -->
+    <style>
+        :root {
+            --primary: #e02b20;
+            --secondary: #f8f8f8;
+            --dark: #333;
+            --light: #fff;
+            --border: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background-color: var(--light);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 24px;
+            text-decoration: none;
+        }
+        
+        .checkout-container {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .payment-form {
+            flex: 2;
+            background: var(--light);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .order-summary {
+            flex: 1;
+            background: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c5261d;
+        }
+        
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .product-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 16px;
+        }
+        
+        .grand-total {
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+    <!-- rrweb recording script -->
+    <script src="https://cdn.jsdelivr.net/npm/rrweb@latest/dist/rrweb.min.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <a href="#" class="logo">TEMU</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="checkout-container">
+            <div class="payment-form">
+                <h2>Payment Information</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="card-name">Cardholder Name</label>
+                    <input type="text" class="form-control" id="card-name" placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="card-number">Card Number</label>
+                    <input type="text" class="form-control" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                
+                <div class="form-group" style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label class="form-label" for="expiry">Expiration Date</label>
+                        <input type="text" class="form-control" id="expiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div style="flex: 1;">
+                        <label class="form-label" for="cvv">CVV</label>
+                        <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="address">Shipping Address</label>
+                    <input type="text" class="form-control" id="address" placeholder="123 Main St">
+                </div>
+                
+                <div class="form-group" style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label class="form-label" for="city">City</label>
+                        <input type="text" class="form-control" id="city" placeholder="New York">
+                    </div>
+                    <div style="flex: 1;">
+                        <label class="form-label" for="zip">ZIP Code</label>
+                        <input type="text" class="form-control" id="zip" placeholder="10001">
+                    </div>
+                </div>
+                
+                <button class="btn" id="pay-button">Complete Payment</button>
+                
+                <div class="security-badge">
+                    <span>🔒</span>
+                    <span>Secure payment encrypted. Your information is protected.</span>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <h3 class="section-title">Order Summary</h3>
+                
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/80" alt="Product" class="product-image">
+                    <div>
+                        <h4>Wireless Earbuds</h4>
+                        <p>Color: Black</p>
+                        <p>Qty: 1</p>
+                        <p class="price">$19.99</p>
+                    </div>
+                </div>
+                
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/80" alt="Product" class="product-image">
+                    <div>
+                        <h4>Phone Case</h4>
+                        <p>Model: iPhone 15</p>
+                        <p>Qty: 2</p>
+                        <p class="price">$8.99 × 2</p>
+                    </div>
+                </div>
+                
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span>$37.97</span>
+                </div>
+                
+                <div class="total-row">
+                    <span>Shipping:</span>
+                    <span>FREE</span>
+                </div>
+                
+                <div class="total-row">
+                    <span>Tax:</span>
+                    <span>$2.28</span>
+                </div>
+                
+                <div class="total-row grand-total">
+                    <span>Total:</span>
+                    <span>$40.25</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Start rrweb recording when page loads
+        let events = [];
+        rrweb.record({
+            emit(event) {
+                events.push(event);
+                // Save to localStorage periodically
+                if (events.length % 20 === 0) {
+                    localStorage.setItem('rrweb-session-' + Date.now(), JSON.stringify(events));
+                }
+            },
+            maskAllInputs: false, // Auto-mask sensitive inputs
+            blockClass: 'no-record', // Optional: add this class to exclude elements
+            maskTextClass: 'mask-text', // Optional: mask specific text
+            // Privacy options
+            maskTextSelector: '[data-mask]', // Mask elements with data-mask attribute
+            unmaskTextSelector: '[data-unmask]' // Unmask specific elements
+        });
+        
+        // Save when user leaves
+        window.addEventListener('beforeunload', () => {
+            localStorage.setItem('rrweb-session-' + Date.now(), JSON.stringify(events));
+        });
+        
+        // Format card number input
+        document.getElementById('card-number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '');
+            if (value.length > 0) {
+                value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+            }
+            e.target.value = value;
+        });
+        
+        // Format expiry date input
+        document.getElementById('expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+        
+        // Payment button handler
+        document.getElementById('pay-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            const cardName = document.getElementById('card-name').value;
+            const cardNumber = document.getElementById('card-number').value;
+            const expiry = document.getElementById('expiry').value;
+            const cvv = document.getElementById('cvv').value;
+            
+            if (!cardName || !cardNumber || !expiry || !cvv) {
+                alert('Please fill in all payment details');
+                return;
+            }
+            
+            // Simulate payment processing
+            this.textContent = 'Processing...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                alert('Payment successful! Thank you for your order.');
+                // Reset form
+                document.getElementById('card-name').value = '';
+                document.getElementById('card-number').value = '';
+                document.getElementById('expiry').value = '';
+                document.getElementById('cvv').value = '';
+                this.textContent = 'Complete Payment';
+                this.disabled = false;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
